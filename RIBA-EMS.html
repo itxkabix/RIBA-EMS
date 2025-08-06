@@ -1,0 +1,2074 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RIBA - Employee Management System</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #1a1d29;
+            --secondary-color: #061f53;
+            --accent-color: #fd79a8;
+            --success-color: #00b894;
+            --warning-color: #fdcb6e;
+            --error-color: #e17055;
+            --light-bg: #f8f9fa;
+            --dark-text: #2d3436;
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-secondary: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-accent: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            color: var(--dark-text);
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        /* Glass Morphism Effects */
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Navbar Styles */
+        .navbar {
+            background: #011134;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .navbar-brand {
+            font-size: 2rem;
+            font-weight: 800;
+            color: white !important;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            background:white;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-link {
+            color: rgba(255, 255, 255, 0.9) !important;
+            margin: 0 10px;
+            padding: 8px 16px !important;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+            position: relative;
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            transform: translateY(-2px);
+            color: white !important;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: var(--gradient-primary);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="50" cy="50" r="1" fill="%23ffffff" opacity="0.1"/></pattern></defs><rect width="100%" height="100%" fill="url(%23grain)"/></svg>');
+            pointer-events: none;
+        }
+
+        .hero-content {
+            text-align: center;
+            color: white;
+            z-index: 2;
+            position: relative;
+        }
+
+        .hero-title {
+            font-size: 4.5rem;
+            margin-top: 10%;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            animation: fadeInDown 1s ease;
+            background: linear-gradient( #15409d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease 0.5s;
+            animation-fill-mode: both;
+            opacity: 0.9;
+            color: #0b255d;
+            font-weight: 300;
+        }
+
+        .cta-button {
+            padding: 18px 45px;
+            font-size: 1.2rem;
+            background:#061f53;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: fadeInUp 1s ease 1s;
+            animation-fill-mode: both;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(121, 185, 253, 0.4);
+            background: #061f53;
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 100px 0;
+            display: none;
+            background: var(--light-bg);
+            min-height: 100vh;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3.5rem;
+            margin-bottom: 4rem;
+            font-weight: 800;
+            background: #15409d;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 5px;
+            background: #4683e0;
+            border-radius: 3px;
+        }
+
+        /* Feature Cards */
+        .feature-card {
+            background: white;
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            transition: all 0.4s ease;
+            height: 100%;
+            border: 1px solid rgba(108, 92, 231, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-accent);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 60px rgba(0,0,0,0.15);
+            background: linear-gradient(135deg, #f8f9ff 0%, #ffffff 100%);
+        }
+
+        .feature-icon {
+            font-size: 3.5rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 25px;
+        }
+
+        /* Management Controls */
+        .management-controls {
+            background: white;
+            padding: 35px;
+            border-radius: 25px;
+            box-shadow: 0 8px 35px rgba(0,0,0,0.08);
+            margin-bottom: 35px;
+            border: 1px solid rgba(108, 92, 231, 0.1);
+        }
+
+        .btn-group-custom .btn {
+            border-radius: 15px;
+            padding: 12px 25px;
+            margin-top: 3%;
+            margin-right: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: #061f53;
+            border: none;
+        }
+
+        .btn-primary:hover {
+    
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-success {
+            background: var(--success-color);
+            border: none;
+        }
+
+        .btn-success:hover {
+            background: #00a085;
+            transform: translateY(-2px);
+        }
+
+        .btn-info {
+            background: var(--gradient-accent);
+            border: none;
+        }
+
+        .btn-warning {
+            background: var(--warning-color);
+            border: none;
+        }
+
+        /* Employee Cards */
+        .employee-card {
+            background: white;
+            border-radius: 25px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+            transition: all 0.4s ease;
+            border: 1px solid rgba(108, 92, 231, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .employee-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--gradient-secondary);
+        }
+
+        .employee-card:hover {
+            transform: translateX(15px) translateY(-5px);
+            box-shadow: 0 15px 45px rgba(0,0,0,0.12);
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9ff 100%);
+        }
+
+        .employee-avatar {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 20px;
+            border: 3px solid var(--secondary-color);
+            box-shadow: 0 5px 15px rgba(108, 92, 231, 0.3);
+        }
+
+        /* Task Cards */
+        .task-card {
+            background: white;
+            border-radius: 25px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+            border: 1px solid rgba(108, 92, 231, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .task-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gradient-accent);
+        }
+
+        .task-progress {
+            height: 30px;
+            border-radius: 20px;
+            background: #f1f3f4;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .task-progress-bar {
+            height: 100%;
+            background: var(--gradient-accent);
+            transition: width 0.6s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            border-radius: 20px;
+        }
+
+        /* Modal Styles */
+        .modal-content {
+            border-radius: 25px;
+            border: none;
+            overflow: hidden;
+        }
+
+        .modal-header {
+            background: #1644a7;
+            color: white;
+            border: none;
+            padding: 25px 30px;
+        }
+
+        .modal-body {
+            padding: 30px;
+        }
+
+        /* Form Styles */
+        .form-control, .form-select {
+            border-radius: 15px;
+            border: 2px solid #e9ecef;
+            padding: 15px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 0.2rem rgba(108, 92, 231, 0.25);
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: var(--dark-text);
+            margin-bottom: 8px;
+        }
+
+        /* Search Styles */
+        .search-container {
+            position: relative;
+        }
+
+        .search-highlight {
+            background: linear-gradient(45deg, #fdcb6e, #e17055);
+            padding: 2px 6px;
+            border-radius: 6px;
+            color: white;
+            font-weight: 600;
+        }
+
+        /* CSV Import/Export Styles */
+        .csv-controls {
+            background: linear-gradient(135deg, #f8f9ff 0%, #ffffff 100%);
+            border: 2px dashed var(--secondary-color);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .csv-upload-area {
+            border: 2px dashed #ccc;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            background: #f8f9fa;
+        }
+
+        .csv-upload-area:hover,
+        .csv-upload-area.dragover {
+            border-color: var(--secondary-color);
+            background: #f0f0ff;
+        }
+
+        /* Contact Form Styles */
+        .contact-form {
+            background: white;
+            border-radius: 25px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            border: 1px solid rgba(108, 92, 231, 0.1);
+        }
+
+        /* Analytics Styles */
+        .chart-container {
+            background: white;
+            border-radius: 25px;
+            padding: 25px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+            margin-bottom: 30px;
+            height: 400px;
+            border: 1px solid rgba(108, 92, 231, 0.1);
+        }
+
+        .chart-wrapper {
+            height: 320px;
+            position: relative;
+        }
+
+        /* Floating Action Button */
+        .fab {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 65px;
+            height: 65px;
+            background: #061f53;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 26px;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(121, 185, 253, 0.4);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .fab:hover {
+            transform: scale(1.1);
+            box-shadow: 0 12px 35px rgba(121, 185, 253, 0.4);
+        }
+
+        /* Toast Notifications */
+        .toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 9999;
+        }
+
+        .custom-toast {
+            background: white;
+            border-radius: 15px;
+            padding: 20px 25px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+            margin-bottom: 15px;
+            animation: slideInRight 0.4s ease;
+            border-left: 5px solid;
+        }
+
+        .custom-toast.success {
+            border-left-color: var(--success-color);
+        }
+
+        .custom-toast.error {
+            border-left-color: var(--error-color);
+        }
+
+        .custom-toast.info {
+            border-left-color: var(--secondary-color);
+        }
+
+        .custom-toast.warning {
+            border-left-color: var(--warning-color);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 3rem;
+            }
+            
+            .section-title {
+                font-size: 2.5rem;
+            }
+            
+            .employee-card {
+                text-align: center;
+            }
+            
+            .employee-avatar {
+                margin: 0 auto 20px;
+                display: block;
+            }
+
+            .btn-group-custom .btn {
+                margin-bottom: 10px;
+                margin-right: 5px;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100%);
+            }
+            to {
+                transform: translateX(0);
+            }
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 25px;
+            height: 25px;
+            border: 3px solid rgba(108, 92, 231, 0.3);
+            border-radius: 50%;
+            border-top-color: var(--secondary-color);
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Badge Styles */
+        .badge {
+            border-radius: 12px;
+            padding: 8px 12px;
+            font-weight: 600;
+        }
+
+        .bg-success {
+            background: var(--success-color) !important;
+        }
+
+        .bg-warning {
+            background: var(--warning-color) !important;
+        }
+
+        .bg-danger {
+            background: var(--error-color) !important;
+        }
+
+        .bg-secondary {
+            background: var(--secondary-color) !important;
+        }
+
+        /* Contact Messages */
+        .contact-message-card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            border-left: 5px solid var(--secondary-color);
+            transition: all 0.3s ease;
+        }
+
+        .contact-message-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand animate__animated animate__bounceInLeft" href="#home">
+                <i class="fas fa-building"></i> RIBA
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home" onclick="showSection('home')">
+                            <i class="fas fa-home"></i> Home
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about" onclick="showSection('about')">
+                            <i class="fas fa-info-circle"></i> About
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#management" onclick="showSection('management')">
+                            <i class="fas fa-users"></i> Management
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#work" onclick="showSection('work')">
+                            <i class="fas fa-tasks"></i> Work Assigned
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact" onclick="showSection('contact')">
+                            <i class="fas fa-envelope"></i> Contact
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="section hero-section active">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Welcome to RIBA</h1>
+                <p class="hero-subtitle">Revolutionizing Employee Management</p>
+                <button class="cta-button" onclick="showSection('about')">
+                    Discover More <i class="fas fa-arrow-right ms-2"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+        <div class="container"><br/>
+            <h2 class="section-title animate__animated animate__fadeInDown">About RIBA</h2>
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="about-content glass animate__animated animate__fadeInUp">
+                        </div>
+                        <p class="lead" style="color: rgb(17, 40, 100); font-size: 1.3rem; font-weight: 500;">
+                            RIBA is a leading technology company specializing in innovative employee management solutions. 
+                            Founded in 2020, we have been at the forefront of digital transformation, helping businesses 
+                            optimize their workforce management and enhance productivity.
+                        </p>
+                        <p style="color: rgb(17, 40, 100); font-size: 1.1rem;">
+                            Our mission is to empower organizations with cutting-edge tools that streamline HR processes, 
+                            foster employee engagement, and drive business growth. With a team of dedicated professionals 
+                            and a commitment to excellence, RIBA has become a trusted partner for companies worldwide.
+                        </p>
+                    
+                </div>
+            </div>
+            <div class="row mt-5">
+                <div class="col--4 mb-4">
+                    <div class="feature-card text-center">
+                        <i class="fas fa-rocket feature-icon"></i>
+                        <h4>Innovation</h4>
+                        <p>Pioneering new technologies to transform employee management with cutting-edge solutions.</p>
+                    </div>
+                </div>
+                <div class="col--4 mb-4">
+                    <div class="feature-card text-center">
+                        <i class="fas fa-shield-alt feature-icon"></i>
+                        <h4>Security</h4>
+                        <p>Enterprise-grade security to protect your sensitive data with advanced encryption.</p>
+                    </div>
+                </div>
+                <div class="col--4 mb-4">
+                    <div class="feature-card text-center">
+                        <i class="fas fa-chart-line feature-icon"></i>
+                        <h4>Analytics</h4>
+                        <p>Powerful insights and real-time analytics to make data-driven decisions.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Management Section -->
+    <section id="management" class="section">
+        <div class="container"><br />
+            <h2 class="section-title">Employee Management</h2>
+            
+            <!-- Management Controls -->
+            <div class="management-controls">
+                <div class="row">
+                    <div class="col-md-8">
+                        <div class="btn-group-custom">
+                            <button class="btn btn-secondary" onclick="showAddEmployeeModal()">
+                                <i class="fas fa-plus"></i> Add Employee
+                            </button>
+                            <button class="btn btn-success" onclick="refreshEmployeeList()">
+                                <i class="fas fa-sync"></i> Refresh
+                            </button>
+                            <button class="btn btn-info" onclick="showAnalytics()">
+                                <i class="fas fa-chart-bar"></i> Analytics
+                            </button>
+                            <button class="btn btn-warning" onclick="showCSVModal()">
+                                <i class="fas fa-file-csv"></i> CSV Import/Export
+                            </button>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="search-container">
+                            <div class="input-group">
+                                <input type="text" class="form-control" id="searchEmployee" placeholder="Search employees..." onkeyup="searchEmployees()" oninput="handleSearchInput()">
+                                <button class="clear-search" id="clearSearch" onclick="clearSearch()" style="display: none; position: absolute; right: 45px; top: 50%; transform: translateY(-50%); background: none; border: none; color: #6c757d; cursor: pointer; z-index: 3;">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                                <button class="btn btn-outline-secondary" onclick="searchEmployees()">
+                                    <i class="fas fa-search"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Employee List -->
+            <div id="employeeList" class="row">
+                <!-- Employee cards will be dynamically added here -->
+            </div>
+
+            <!-- Analytics Dashboard -->
+            <div id="analyticsSection" style="display: none;">
+                <h3 class="mb-4" style="color: var(--primary-color); font-weight: 700;">Employee Analytics</h3>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="chart-container">
+                            <h5>Department Distribution</h5>
+                            <div class="chart-wrapper">
+                                <canvas id="deptChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="chart-container">
+                            <h5>Performance Overview</h5>
+                            <div class="chart-wrapper">
+                                <canvas id="perfChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Work Assignment Section -->
+    <section id="work" class="section">
+        <div class="container"><br/>
+            <h2 class="section-title">Work Assignment & Progress</h2>
+            
+            <div class="row mb-4">
+                <div class="col-md-6">
+                    <button class="btn btn-primary" onclick="showAssignTaskModal()">
+                        <i class="fas fa-plus"></i> Assign New Task
+                    </button>
+                </div>
+            </div>
+
+            <div id="taskList">
+                <!-- Tasks will be dynamically added here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+        <div class="container"><br/>
+            <h2 class="section-title">Contact Us</h2>
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="contact-form">
+                        <h4 class="mb-4">Send us a message</h4>
+                        <form id="contactForm">
+                            <div class="mb-3">
+                                <label class="form-label">Name</label>
+                                <input type="text" class="form-control" id="contactName" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Email</label>
+                                <input type="email" class="form-control" id="contactEmail" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Subject</label>
+                                <input type="text" class="form-control" id="contactSubject" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Message</label>
+                                <textarea class="form-control" id="contactMessage" rows="5" required></textarea>
+                            </div>
+                            <button type="button" class="btn btn-primary w-100" onclick="submitContact()">
+                                <i class="fas fa-paper-plane"></i> Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="contact-form">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h4>Messages Received</h4>
+                            <button class="btn btn-outline-primary btn-sm" onclick="refreshMessages()">
+                                <i class="fas fa-sync"></i> Refresh
+                            </button>
+                        </div>
+                        <div id="contactMessages" style="max-height: 400px; overflow-y: auto;">
+                            <!-- Contact messages will be displayed here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CSV Import/Export Modal -->
+    <div class="modal fade" id="csvModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">CSV Import/Export</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6 class="mb-3">Import Employees from CSV</h6>
+                            <div class="csv-upload-area" id="csvUploadArea" ondrop="handleFileDrop(event)" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)">
+                                <i class="fas fa-cloud-upload-alt fa-3x mb-3" style="color: var(--secondary-color);"></i>
+                                <p class="mb-3">Drag & drop your CSV file here or click to browse</p>
+                                <input type="file" id="csvFileInput" accept=".csv" style="display: none;" onchange="handleFileSelect(event)">
+                                <button class="btn btn-outline-primary" onclick="document.getElementById('csvFileInput').click()">
+                                    <i class="fas fa-folder-open"></i> Browse Files
+                                </button>
+                            </div>
+                            <div class="mt-3">
+                                <small class="text-muted">
+                                    CSV Format: Name, Email, Phone, Department, Position, Salary, JoinDate, Status
+                                </small>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <h6 class="mb-3 mt-5">Export Employees to CSV</h6>
+                            <p class="text-muted">Download all employee data as CSV file</p>
+                            <button class="btn btn-success w-100" onclick="exportToCSV()">
+                                <i class="fas fa-download"></i> Export to CSV
+                            </button>
+                            <div class="mt-4">
+                                <h6>Sample CSV Format:</h6>
+                               
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Employee Modal -->
+    <div class="modal fade" id="addEmployeeModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Add New Employee</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="addEmployeeForm">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Name</label>
+                                <input type="text" class="form-control" id="empName" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Email</label>
+                                <input type="email" class="form-control" id="empEmail" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Phone</label>
+                                <input type="tel" class="form-control" id="empPhone" placeholder="+91-XXXXXXXXXX" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Department</label>
+                                <select class="form-select" id="empDept" required>
+                                    <option value="">Select Department</option>
+                                    <option value="IT">IT</option>
+                                    <option value="HR">HR</option>
+                                    <option value="Sales">Sales</option>
+                                    <option value="Marketing">Marketing</option>
+                                    <option value="Finance">Finance</option>
+                                    <option value="Operations">Operations</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Position</label>
+                                <input type="text" class="form-control" id="empPosition" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Salary (₹)</label>
+                                <input type="number" class="form-control" id="empSalary" placeholder="Enter amount in INR" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Join Date</label>
+                                <input type="date" class="form-control" id="empJoinDate" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Status</label>
+                                <select class="form-select" id="empStatus" required>
+                                    <option value="Active">Active</option>
+                                    <option value="On Leave">On Leave</option>
+                                    <option value="Inactive">Inactive</option>
+                                </select>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" onclick="addEmployee()">Add Employee</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Employee Modal -->
+    <div class="modal fade" id="editEmployeeModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Edit Employee</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="editEmployeeForm">
+                        <!-- Form will be populated dynamically -->
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" onclick="updateEmployee()">Update Employee</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Assign Task Modal -->
+    <div class="modal fade" id="assignTaskModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Assign New Task</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="assignTaskForm">
+                        <div class="mb-3">
+                            <label class="form-label">Task Title</label>
+                            <input type="text" class="form-control" id="taskTitle" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Assign To</label>
+                            <select class="form-select" id="taskAssignee" required>
+                                <option value="">Select Employee</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Description</label>
+                            <textarea class="form-control" id="taskDesc" rows="3" required></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Priority</label>
+                            <select class="form-select" id="taskPriority" required>
+                                <option value="Low">Low</option>
+                                <option value="Medium">Medium</option>
+                                <option value="High">High</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Due Date</label>
+                            <input type="date" class="form-control" id="taskDueDate" required>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" onclick="assignTask()">Assign Task</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container"></div>
+
+    <!-- Floating Action Button -->
+    <div class="fab" onclick="scrollToTop()">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.0/papaparse.min.js"></script>
+    <script>
+        // Data storage
+        let employees = [];
+        let tasks = [];
+        let contactMessages = [];
+        let currentEditId = null;
+        let currentSearchTerm = '';
+        let filteredEmployees = [];
+
+        // Load data from memory storage (since localStorage is not available)
+        function loadDataFromStorage() {
+            // Default sample data with INR salaries
+            if (employees.length === 0) {
+                employees = [
+                    {
+                        id: 1,
+                        name: "Arjun Sharma",
+                        email: "arjun.sharma@riba.com",
+                        phone: "+91-9876543210",
+                        department: "IT",
+                        position: "Senior Developer",
+                        salary: 850000,
+                        joinDate: "2022-01-15",
+                        status: "Active",
+                        avatar: "https://i.pravatar.cc/150?img=1"
+                    },
+                    {
+                        id: 2,
+                        name: "Priya Patel",
+                        email: "priya.patel@riba.com",
+                        phone: "+91-9876543211",
+                        department: "HR",
+                        position: "HR Manager",
+                        salary: 750000,
+                        joinDate: "2021-06-20",
+                        status: "Active",
+                        avatar: "https://i.pravatar.cc/150?img=2"
+                    },
+                    {
+                        id: 3,
+                        name: "Rajesh Kumar",
+                        email: "rajesh.kumar@riba.com",
+                        phone: "+91-9876543212",
+                        department: "Sales",
+                        position: "Sales Executive",
+                        salary: 650000,
+                        joinDate: "2023-03-10",
+                        status: "Active",
+                        avatar: "https://i.pravatar.cc/150?img=3"
+                    },
+                    {
+                        id: 4,
+                        name: "Sneha Gupta",
+                        email: "sneha.gupta@riba.com",
+                        phone: "+91-9876543213",
+                        department: "Marketing",
+                        position: "Marketing Specialist",
+                        salary: 600000,
+                        joinDate: "2023-01-05",
+                        status: "Active",
+                        avatar: "https://i.pravatar.cc/150?img=4"
+                    }
+                ];
+            }
+            
+            if (tasks.length === 0) {
+                tasks = [
+                    {
+                        id: 1,
+                        title: "Complete Project Documentation",
+                        assignee: "Arjun Sharma",
+                        assigneeId: 1,
+                        description: "Document all API endpoints and create user guide",
+                        priority: "High",
+                        dueDate: "2024-12-15",
+                        progress: 75,
+                        status: "In Progress"
+                    },
+                    {
+                        id: 2,
+                        title: "Quarterly Performance Review",
+                        assignee: "Priya Patel",
+                        assigneeId: 2,
+                        description: "Conduct performance reviews for all team members",
+                        priority: "Medium",
+                        dueDate: "2024-12-20",
+                        progress: 30,
+                        status: "In Progress"
+                    }
+                ];
+            }
+
+            if (contactMessages.length === 0) {
+                contactMessages = [
+                    {
+                        id: 1,
+                        name: "Kabir Ahmed",
+                        email: "conatact@example.com",
+                        subject: "What is RIBA?",
+                        message: "This is a sample contact message to demonstrate the contact system.",
+                        timestamp: new Date().toISOString()
+                    }
+                ];
+            }
+        }
+
+        // Save data (placeholder function)
+        function saveDataToStorage() {
+            // In a real application, this would save to a backend or localStorage
+            console.log('Data saved:', { employees, tasks, contactMessages });
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            loadDataFromStorage();
+            displayEmployees();
+            displayTasks();
+            displayContactMessages();
+        });
+
+        // Navigation
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            document.getElementById(sectionId).classList.add('active');
+            window.location.hash = sectionId;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Employee Management Functions
+        function displayEmployees(employeesToShow = null) {
+            const employeeList = document.getElementById('employeeList');
+            employeeList.innerHTML = '';
+            
+            const displayList = employeesToShow || employees;
+            
+            if (displayList.length === 0) {
+                employeeList.innerHTML = `
+                    <div class="col-12">
+                        <div class="no-results">
+                            <i class="fas fa-search fa-3x mb-3" style="color: #ccc;"></i>
+                            <h4>No employees found</h4>
+                            <p class="text-muted">Try adjusting your search criteria or add new employees.</p>
+                            ${currentSearchTerm ? `<button class="btn btn-primary" onclick="clearSearch()">Clear Search</button>` : ''}
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+            
+            displayList.forEach(emp => {
+                const card = createEmployeeCard(emp);
+                employeeList.appendChild(card);
+            });
+            
+            updateEmployeeDropdown();
+        }
+
+        function createEmployeeCard(emp) {
+            const col = document.createElement('div');
+            col.className = 'col-md-6 col-lg-4 mb-4';
+            
+            const highlightText = (text, searchTerm) => {
+                if (!searchTerm) return text;
+                const regex = new RegExp(`(${searchTerm})`, 'gi');
+                return text.replace(regex, '<span class="search-highlight">$1</span>');
+            };
+            
+            col.innerHTML = `
+                <div class="employee-card">
+                    <div class="d-flex align-items-center mb-3">
+                        <img src="${emp.avatar}" alt="${emp.name}" class="employee-avatar">
+                        <div>
+                            <h5 class="mb-0">${highlightText(emp.name, currentSearchTerm)}</h5>
+                            <small class="text-muted">${highlightText(emp.position, currentSearchTerm)}</small>
+                        </div>
+                    </div>
+                    <div class="employee-details">
+                        <p class="mb-1"><i class="fas fa-envelope text-primary"></i> ${highlightText(emp.email, currentSearchTerm)}</p>
+                        <p class="mb-1"><i class="fas fa-phone text-primary"></i> ${emp.phone}</p>
+                        <p class="mb-1"><i class="fas fa-building text-primary"></i> ${highlightText(emp.department, currentSearchTerm)}</p>
+                        <p class="mb-1"><i class="fas fa-rupee-sign text-primary"></i> ₹${emp.salary.toLocaleString('en-IN')}</p>
+                        <p class="mb-1"><i class="fas fa-calendar text-primary"></i> Joined: ${new Date(emp.joinDate).toLocaleDateString('en-IN')}</p>
+                        <p class="mb-2">
+                            <span class="badge ${emp.status === 'Active' ? 'bg-success' : emp.status === 'On Leave' ? 'bg-warning' : 'bg-danger'}">
+                                ${emp.status}
+                            </span>
+                        </p>
+                    </div>
+                    <div class="mt-3">
+                        <button class="btn btn-sm btn-primary me-2" onclick="editEmployee(${emp.id})">
+                            <i class="fas fa-edit"></i> Edit
+                        </button>
+                        <button class="btn btn-sm btn-danger" onclick="deleteEmployee(${emp.id})">
+                            <i class="fas fa-trash"></i> Delete
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            return col;
+        }
+
+        // Search Functions
+        function searchEmployees() {
+            const searchInput = document.getElementById('searchEmployee');
+            const searchTerm = searchInput.value.toLowerCase().trim();
+            currentSearchTerm = searchTerm;
+            
+            if (searchTerm === '') {
+                filteredEmployees = employees;
+                document.getElementById('clearSearch').style.display = 'none';
+            } else {
+                filteredEmployees = employees.filter(emp => 
+                    emp.name.toLowerCase().includes(searchTerm) ||
+                    emp.email.toLowerCase().includes(searchTerm) ||
+                    emp.department.toLowerCase().includes(searchTerm) ||
+                    emp.position.toLowerCase().includes(searchTerm) ||
+                    emp.phone.includes(searchTerm) ||
+                    emp.status.toLowerCase().includes(searchTerm)
+                );
+                document.getElementById('clearSearch').style.display = 'block';
+            }
+            
+            displayEmployees(filteredEmployees);
+            
+            if (searchTerm) {
+                showToast(`Found ${filteredEmployees.length} employee(s) matching "${searchTerm}"`, 'info');
+            }
+        }
+
+        function handleSearchInput() {
+            const searchInput = document.getElementById('searchEmployee');
+            const searchTerm = searchInput.value.trim();
+            
+            if (searchTerm === '') {
+                clearSearch();
+            }
+        }
+
+        function clearSearch() {
+            document.getElementById('searchEmployee').value = '';
+            document.getElementById('clearSearch').style.display = 'none';
+            currentSearchTerm = '';
+            filteredEmployees = employees;
+            displayEmployees();
+            showToast('Search cleared', 'info');
+        }
+
+        // CSV Functions
+        function showCSVModal() {
+            new bootstrap.Modal(document.getElementById('csvModal')).show();
+        }
+
+        function handleFileDrop(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            
+            const uploadArea = document.getElementById('csvUploadArea');
+            uploadArea.classList.remove('dragover');
+            
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                handleFile(files[0]);
+            }
+        }
+
+        function handleDragOver(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            document.getElementById('csvUploadArea').classList.add('dragover');
+        }
+
+        function handleDragLeave(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            document.getElementById('csvUploadArea').classList.remove('dragover');
+        }
+
+        function handleFileSelect(e) {
+            const file = e.target.files[0];
+            if (file) {
+                handleFile(file);
+            }
+        }
+
+        function handleFile(file) {
+            if (file.type !== 'text/csv' && !file.name.endsWith('.csv')) {
+                showToast('Please select a valid CSV file', 'error');
+                return;
+            }
+
+            Papa.parse(file, {
+                header: false,
+                skipEmptyLines: true,
+                complete: function(results) {
+                    importCSVData(results.data);
+                },
+                error: function(error) {
+                    showToast('Error reading CSV file: ' + error.message, 'error');
+                }
+            });
+        }
+
+        function importCSVData(data) {
+            let importedCount = 0;
+            let errorCount = 0;
+            
+            // Skip header row if it exists
+            const startIndex = data[0] && data[0].some(cell => 
+                cell.toLowerCase().includes('name') || 
+                cell.toLowerCase().includes('email')
+            ) ? 1 : 0;
+            
+            for (let i = startIndex; i < data.length; i++) {
+                const row = data[i];
+                if (row.length < 8) {
+                    errorCount++;
+                    continue;
+                }
+                
+                try {
+                    const newId = employees.length > 0 ? Math.max(...employees.map(e => e.id)) + 1 + importedCount : 1 + importedCount;
+                    
+                    const employee = {
+                        id: newId,
+                        name: row[0].trim(),
+                        email: row[1].trim(),
+                        phone: row[2].trim(),
+                        department: row[3].trim(),
+                        position: row[4].trim(),
+                        salary: parseInt(row[5].replace(/[₹,]/g, '')) || 0,
+                        joinDate: row[6].trim(),
+                        status: row[7].trim(),
+                        avatar: `https://i.pravatar.cc/150?img=${newId}`
+                    };
+                    
+                    // Basic validation
+                    if (employee.name && employee.email && employee.email.includes('@')) {
+                        employees.push(employee);
+                        importedCount++;
+                    } else {
+                        errorCount++;
+                    }
+                } catch (error) {
+                    errorCount++;
+                }
+            }
+            
+            saveDataToStorage();
+            displayEmployees();
+            
+            bootstrap.Modal.getInstance(document.getElementById('csvModal')).hide();
+            
+            if (importedCount > 0) {
+                showToast(`Successfully imported ${importedCount} employees${errorCount > 0 ? ` (${errorCount} errors)` : ''}`, 'success');
+            } else {
+                showToast('No valid employees found in CSV file', 'error');
+            }
+        }
+
+        function exportToCSV() {
+            if (employees.length === 0) {
+                showToast('No employees to export', 'warning');
+                return;
+            }
+            
+            const csvData = employees.map(emp => [
+                emp.name,
+                emp.email,
+                emp.phone,
+                emp.department,
+                emp.position,
+                `₹${emp.salary}`,
+                emp.joinDate,
+                emp.status
+            ]);
+            
+            // Add header row
+            csvData.unshift(['Name', 'Email', 'Phone', 'Department', 'Position', 'Salary', 'JoinDate', 'Status']);
+            
+            const csv = Papa.unparse(csvData);
+            
+            // Create and download file
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            const url = URL.createObjectURL(blob);
+            link.setAttribute('href', url);
+            link.setAttribute('download', `riba_employees_${new Date().toISOString().split('T')[0]}.csv`);
+            link.style.visibility = 'hidden';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            showToast(`Exported ${employees.length} employees to CSV`, 'success');
+        }
+
+        // Employee CRUD Functions
+        function showAddEmployeeModal() {
+            document.getElementById('addEmployeeForm').reset();
+            new bootstrap.Modal(document.getElementById('addEmployeeModal')).show();
+        }
+
+        function addEmployee() {
+            const form = document.getElementById('addEmployeeForm');
+            if (!form.checkValidity()) {
+                form.reportValidity();
+                return;
+            }
+            
+            const newId = employees.length > 0 ? Math.max(...employees.map(e => e.id)) + 1 : 1;
+            
+            const newEmployee = {
+                id: newId,
+                name: document.getElementById('empName').value,
+                email: document.getElementById('empEmail').value,
+                phone: document.getElementById('empPhone').value,
+                department: document.getElementById('empDept').value,
+                position: document.getElementById('empPosition').value,
+                salary: parseInt(document.getElementById('empSalary').value),
+                joinDate: document.getElementById('empJoinDate').value,
+                status: document.getElementById('empStatus').value,
+                avatar: `https://i.pravatar.cc/150?img=${newId}`
+            };
+            
+            employees.push(newEmployee);
+            saveDataToStorage();
+            
+            if (currentSearchTerm) {
+                searchEmployees();
+            } else {
+                displayEmployees();
+            }
+            
+            bootstrap.Modal.getInstance(document.getElementById('addEmployeeModal')).hide();
+            showToast('Employee added successfully!', 'success');
+        }
+
+        function editEmployee(id) {
+            const emp = employees.find(e => e.id === id);
+            if (!emp) return;
+            
+            currentEditId = id;
+            
+            const editForm = document.getElementById('editEmployeeForm');
+            editForm.innerHTML = `
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Name</label>
+                        <input type="text" class="form-control" id="editEmpName" value="${emp.name}" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-control" id="editEmpEmail" value="${emp.email}" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Phone</label>
+                        <input type="tel" class="form-control" id="editEmpPhone" value="${emp.phone}" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Department</label>
+                        <select class="form-select" id="editEmpDept" required>
+                            <option value="">Select Department</option>
+                            <option value="IT" ${emp.department === 'IT' ? 'selected' : ''}>IT</option>
+                            <option value="HR" ${emp.department === 'HR' ? 'selected' : ''}>HR</option>
+                            <option value="Sales" ${emp.department === 'Sales' ? 'selected' : ''}>Sales</option>
+                            <option value="Marketing" ${emp.department === 'Marketing' ? 'selected' : ''}>Marketing</option>
+                            <option value="Finance" ${emp.department === 'Finance' ? 'selected' : ''}>Finance</option>
+                            <option value="Operations" ${emp.department === 'Operations' ? 'selected' : ''}>Operations</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Position</label>
+                        <input type="text" class="form-control" id="editEmpPosition" value="${emp.position}" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Salary (₹)</label>
+                        <input type="number" class="form-control" id="editEmpSalary" value="${emp.salary}" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Join Date</label>
+                        <input type="date" class="form-control" id="editEmpJoinDate" value="${emp.joinDate}" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Status</label>
+                        <select class="form-select" id="editEmpStatus" required>
+                            <option value="Active" ${emp.status === 'Active' ? 'selected' : ''}>Active</option>
+                            <option value="On Leave" ${emp.status === 'On Leave' ? 'selected' : ''}>On Leave</option>
+                            <option value="Inactive" ${emp.status === 'Inactive' ? 'selected' : ''}>Inactive</option>
+                        </select>
+                    </div>
+                </div>
+            `;
+            
+            new bootstrap.Modal(document.getElementById('editEmployeeModal')).show();
+        }
+
+        function updateEmployee() {
+            const empIndex = employees.findIndex(e => e.id === currentEditId);
+            if (empIndex === -1) return;
+            
+            employees[empIndex] = {
+                ...employees[empIndex],
+                name: document.getElementById('editEmpName').value,
+                email: document.getElementById('editEmpEmail').value,
+                phone: document.getElementById('editEmpPhone').value,
+                department: document.getElementById('editEmpDept').value,
+                position: document.getElementById('editEmpPosition').value,
+                salary: parseInt(document.getElementById('editEmpSalary').value),
+                joinDate: document.getElementById('editEmpJoinDate').value,
+                status: document.getElementById('editEmpStatus').value
+            };
+            
+            saveDataToStorage();
+            
+            if (currentSearchTerm) {
+                searchEmployees();
+            } else {
+                displayEmployees();
+            }
+            
+            bootstrap.Modal.getInstance(document.getElementById('editEmployeeModal')).hide();
+            showToast('Employee updated successfully!', 'success');
+        }
+
+        function deleteEmployee(id) {
+            const emp = employees.find(e => e.id === id);
+            if (!emp) return;
+            
+            if (confirm(`Are you sure you want to delete ${emp.name}?`)) {
+                employees = employees.filter(e => e.id !== id);
+                tasks = tasks.filter(t => t.assigneeId !== id);
+                
+                saveDataToStorage();
+                
+                if (currentSearchTerm) {
+                    searchEmployees();
+                } else {
+                    displayEmployees();
+                }
+                
+                displayTasks();
+                showToast(`${emp.name} deleted successfully!`, 'success');
+            }
+        }
+
+        function refreshEmployeeList() {
+            loadDataFromStorage();
+            
+            if (currentSearchTerm) {
+                searchEmployees();
+            } else {
+                displayEmployees();
+            }
+            
+            showToast('Employee list refreshed!', 'info');
+        }
+
+        // Analytics Functions
+        let deptChart = null;
+        let perfChart = null;
+
+        function showAnalytics() {
+            const analyticsSection = document.getElementById('analyticsSection');
+            const isVisible = analyticsSection.style.display !== 'none';
+            
+            if (isVisible) {
+                analyticsSection.style.display = 'none';
+                if (deptChart) {
+                    deptChart.destroy();
+                    deptChart = null;
+                }
+                if (perfChart) {
+                    perfChart.destroy();
+                    perfChart = null;
+                }
+            } else {
+                analyticsSection.style.display = 'block';
+                setTimeout(() => {
+                    renderCharts();
+                }, 100);
+            }
+        }
+
+        function renderCharts() {
+            if (deptChart) {
+                deptChart.destroy();
+            }
+            if (perfChart) {
+                perfChart.destroy();
+            }
+
+            // Department Distribution Chart
+            const deptCtx = document.getElementById('deptChart').getContext('2d');
+            const deptCounts = {};
+            employees.forEach(emp => {
+                deptCounts[emp.department] = (deptCounts[emp.department] || 0) + 1;
+            });
+            
+            deptChart = new Chart(deptCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: Object.keys(deptCounts),
+                    datasets: [{
+                        data: Object.values(deptCounts),
+                        backgroundColor: [
+                            '#6c5ce7',
+                            '#fd79a8',
+                            '#00b894',
+                            '#fdcb6e',
+                            '#e17055',
+                            '#74b9ff'
+                        ],
+                        borderWidth: 3,
+                        borderColor: '#fff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                padding: 20,
+                                usePointStyle: true,
+                                font: {
+                                    weight: 'bold'
+                                }
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                                    const percentage = Math.round((context.parsed * 100) / total);
+                                    return `${context.label}: ${context.parsed} (${percentage}%)`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+            
+            // Performance Chart
+            const perfCtx = document.getElementById('perfChart').getContext('2d');
+            const departments = Object.keys(deptCounts);
+            const performanceData = departments.map(() => Math.floor(Math.random() * 20) + 80);
+            
+            perfChart = new Chart(perfCtx, {
+                type: 'bar',
+                data: {
+                    labels: departments,
+                    datasets: [{
+                        label: 'Average Performance (%)',
+                        data: performanceData,
+                        backgroundColor: 'rgba(108, 92, 231, 0.8)',
+                        borderColor: '#6c5ce7',
+                        borderWidth: 2,
+                        borderRadius: 8
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            grid: {
+                                color: 'rgba(0,0,0,0.1)'
+                            }
+                        },
+                        x: {
+                            grid: {
+                                display: false
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return `Performance: ${context.parsed.y}%`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Task Management Functions
+        function displayTasks() {
+            const taskList = document.getElementById('taskList');
+            taskList.innerHTML = '';
+            
+            if (tasks.length === 0) {
+                taskList.innerHTML = `
+                    <div class="task-card text-center">
+                        <i class="fas fa-tasks fa-3x mb-3" style="color: #ccc;"></i>
+                        <h4>No tasks assigned</h4>
+                        <p class="text-muted">Start by assigning tasks to your employees.</p>
+                        <button class="btn btn-primary" onclick="showAssignTaskModal()">
+                            <i class="fas fa-plus"></i> Assign First Task
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+            
+            tasks.forEach(task => {
+                const taskCard = createTaskCard(task);
+                taskList.appendChild(taskCard);
+            });
+        }
+
+        function createTaskCard(task) {
+            const priorityColors = {
+                'High': 'danger',
+                'Medium': 'warning',
+                'Low': 'success'
+            };
+            
+            const card = document.createElement('div');
+            card.className = 'task-card';
+            card.innerHTML = `
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <div>
+                        <h5>${task.title}</h5>
+                        <p class="text-muted mb-1">Assigned to: <strong>${task.assignee}</strong></p>
+                        <p class="text-muted mb-2">${task.description}</p>
+                        <div>
+                            <span class="badge bg-${priorityColors[task.priority]} me-2">
+                                <i class="fas fa-flag"></i> ${task.priority} Priority
+                            </span>
+                            <span class="badge bg-secondary">
+                                <i class="fas fa-calendar"></i> Due: ${new Date(task.dueDate).toLocaleDateString('en-IN')}
+                            </span>
+                        </div>
+                    </div>
+                    <div class="text-end">
+                        <button class="btn btn-sm btn-primary me-1" onclick="updateTaskProgress(${task.id})" title="Update Progress">
+                            <i class="fas fa-sync"></i>
+                        </button>
+                        <button class="btn btn-sm btn-danger" onclick="deleteTask(${task.id})" title="Delete Task">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="progress-bar-container">
+                    <div class="d-flex justify-content-between mb-2">
+                        <small><strong>Progress</strong></small>
+                        <small><strong>${task.progress}%</strong></small>
+                    </div>
+                    <div class="task-progress">
+                        <div class="task-progress-bar" style="width: ${task.progress}%">
+                            ${task.progress > 15 ? task.progress + '%' : ''}
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            return card;
+        }
+
+        function showAssignTaskModal() {
+            document.getElementById('assignTaskForm').reset();
+            updateEmployeeDropdown();
+            new bootstrap.Modal(document.getElementById('assignTaskModal')).show();
+        }
+
+        function updateEmployeeDropdown() {
+            const dropdown = document.getElementById('taskAssignee');
+            dropdown.innerHTML = '<option value="">Select Employee</option>';
+            
+            employees.filter(emp => emp.status === 'Active').forEach(emp => {
+                dropdown.innerHTML += `<option value="${emp.id}">${emp.name} - ${emp.department}</option>`;
+            });
+        }
+
+        function assignTask() {
+            const form = document.getElementById('assignTaskForm');
+            if (!form.checkValidity()) {
+                form.reportValidity();
+                return;
+            }
+            
+            const assigneeId = parseInt(document.getElementById('taskAssignee').value);
+            const assignee = employees.find(e => e.id === assigneeId);
+            
+            const newId = tasks.length > 0 ? Math.max(...tasks.map(t => t.id)) + 1 : 1;
+            
+            const newTask = {
+                id: newId,
+                title: document.getElementById('taskTitle').value,
+                assignee: assignee.name,
+                assigneeId: assigneeId,
+                description: document.getElementById('taskDesc').value,
+                priority: document.getElementById('taskPriority').value,
+                dueDate: document.getElementById('taskDueDate').value,
+                progress: 0,
+                status: 'Not Started'
+            };
+            
+            tasks.push(newTask);
+            saveDataToStorage();
+            displayTasks();
+            
+            bootstrap.Modal.getInstance(document.getElementById('assignTaskModal')).hide();
+            showToast(`Task assigned to ${assignee.name} successfully!`, 'success');
+        }
+
+        function updateTaskProgress(id) {
+            const task = tasks.find(t => t.id === id);
+            if (!task) return;
+            
+            const newProgress = prompt(`Update progress for "${task.title}" (0-100):`, task.progress);
+            if (newProgress !== null && !isNaN(newProgress)) {
+                const progress = Math.min(100, Math.max(0, parseInt(newProgress)));
+                task.progress = progress;
+                task.status = progress === 100 ? 'Completed' : progress > 0 ? 'In Progress' : 'Not Started';
+                
+                saveDataToStorage();
+                displayTasks();
+                showToast('Task progress updated!', 'success');
+            }
+        }
+
+        function deleteTask(id) {
+            const task = tasks.find(t => t.id === id);
+            if (!task) return;
+            
+            if (confirm(`Are you sure you want to delete "${task.title}"?`)) {
+                tasks = tasks.filter(t => t.id !== id);
+                saveDataToStorage();
+                displayTasks();
+                showToast('Task deleted successfully!', 'success');
+            }
+        }
+
+        // Contact Functions
+        function submitContact() {
+            const form = document.getElementById('contactForm');
+            if (!form.checkValidity()) {
+                form.reportValidity();
+                return;
+            }
+            
+            const newId = contactMessages.length > 0 ? Math.max(...contactMessages.map(m => m.id)) + 1 : 1;
+            
+            const message = {
+                id: newId,
+                name: document.getElementById('contactName').value,
+                email: document.getElementById('contactEmail').value,
+                subject: document.getElementById('contactSubject').value,
+                message: document.getElementById('contactMessage').value,
+                timestamp: new Date().toISOString()
+            };
+            
+            contactMessages.unshift(message); // Add to beginning of array
+            saveDataToStorage();
+            displayContactMessages();
+            
+            form.reset();
+            showToast('Message sent successfully!', 'success');
+        }
+
+        function displayContactMessages() {
+            const messagesContainer = document.getElementById('contactMessages');
+            
+            if (contactMessages.length === 0) {
+                messagesContainer.innerHTML = `
+                    <div class="text-center py-4">
+                        <i class="fas fa-inbox fa-2x mb-3" style="color: #ccc;"></i>
+                        <p class="text-muted">No messages received yet.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            messagesContainer.innerHTML = contactMessages.map(message => `
+                <div class="contact-message-card">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <h6 class="mb-0">${message.subject}</h6>
+                        <small class="text-muted">${new Date(message.timestamp).toLocaleString('en-IN')}</small>
+                    </div>
+                    <p class="mb-1"><strong>From:</strong> ${message.name} (${message.email})</p>
+                    <p class="mb-0">${message.message}</p>
+                </div>
+            `).join('');
+        }
+
+        function refreshMessages() {
+            displayContactMessages();
+            showToast('Messages refreshed!', 'info');
+        }
+
+        // Utility Functions
+        function showToast(message, type) {
+            const toastContainer = document.querySelector('.toast-container');
+            const toastId = 'toast-' + Date.now();
+            
+            const iconMap = {
+                'success': 'check-circle',
+                'error': 'times-circle',
+                'info': 'info-circle',
+                'warning': 'exclamation-triangle'
+            };
+            
+            const toastHTML = `
+                <div id="${toastId}" class="custom-toast ${type}">
+                    <div class="d-flex align-items-center">
+                        <i class="fas fa-${iconMap[type]} me-2"></i>
+                        <span>${message}</span>
+                        <button class="btn btn-sm ms-auto" onclick="document.getElementById('${toastId}').remove()">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            toastContainer.insertAdjacentHTML('beforeend', toastHTML);
+            
+            setTimeout(() => {
+                const toast = document.getElementById(toastId);
+                if (toast) {
+                    toast.style.animation = 'fadeOut 0.3s ease';
+                    setTimeout(() => toast.remove(), 300);
+                }
+            }, 5000);
+        }
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Handle hash navigation
+        window.addEventListener('hashchange', function() {
+            const hash = window.location.hash.substring(1);
+            if (hash) {
+                showSection(hash);
+            }
+        });
+
+        // Initial hash check
+        if (window.location.hash) {
+            showSection(window.location.hash.substring(1));
+        }
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+                e.preventDefault();
+                document.getElementById('searchEmployee').focus();
+            }
+            
+            if (e.key === 'Escape' && currentSearchTerm) {
+                clearSearch();
+            }
+        });
+
+        // Animation observer
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate__animated', 'animate__fadeInUp');
+                }
+            });
+        }, observerOptions);
+
+        // Observe cards when they're added
+        function observeCards() {
+            document.querySelectorAll('.feature-card, .employee-card, .task-card').forEach(card => {
+                observer.observe(card);
+            });
+        }
+
+        // Call observeCards after DOM content is loaded
+        setTimeout(observeCards, 1000);
+
+        // Add CSS fadeOut animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeOut {
+                from { opacity: 1; transform: translateX(0); }
+                to { opacity: 0; transform: translateX(100%); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
